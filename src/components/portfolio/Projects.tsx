@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Reveal, SectionHeader } from "./Section";
-import { ArrowUpRight, ExternalLink, Github, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github, KeyRound, X } from "lucide-react";
 import autoorderImg from "@/assets/project-1.png";
 import stockmindImg from "@/assets/project-2.png";
-import vexoraImg from "@/assets/project-3.png";
 import nutriaiImg from "@/assets/project-4.png";
-import nexoraImg from "@/assets/project-5.png";
 import viralataImg from "@/assets/project-6.png";
+import impactoImg from "@/assets/project-impacto.png";
+import prumoImg from "@/assets/project-prumo.png";
 
 type Project = {
   title: string;
@@ -22,9 +22,36 @@ type Project = {
   results: string;
   tech: string[];
   featured?: boolean;
+  demoLogin?: { email: string; password: string };
 };
 
 const projects: Project[] = [
+  {
+    title: "Prumo",
+    tag: "SaaS · Gestão de operação",
+    image: prumoImg,
+    link: "https://prumo-nine-sandy.vercel.app/",
+    featured: true,
+    demoLogin: { email: "demo.produtos@prumo.test", password: "N3xus457458@" },
+    description: "Sistema de projetos, equipes e operação: tarefas, sprints, aprovações, financeiro e relatórios em um só lugar, com app desktop para macOS e Windows.",
+    problem: "O sistema legado não tinha autorização centralizada nem garantias de integridade no financeiro e nas tarefas recorrentes, o que dificultava evoluir a operação das equipes com segurança.",
+    architecture: "Monólito modular em Next.js 16 (App Router, Server Actions) + React 19 e TypeScript estrito, autorização centralizada no servidor, Prisma + PostgreSQL no Supabase, deploy na Vercel (gru1), integração com GitHub App e casca desktop em Electron.",
+    challenges: "Garantir recorrência idempotente, isolamento entre workspaces e papéis (dono, gestor, líder, membro) com credenciais de projeto cifradas, sem perder o histórico do sistema antigo.",
+    results: "Painel, Meu dia, sprint, tarefas em lista/quadro/calendário, financeiro com previsto x realizado, relatórios e gestão de acessos em produção, cobertos por Vitest e jornadas Playwright.",
+    tech: ["Next.js 16", "React 19", "TypeScript", "Prisma", "PostgreSQL", "Supabase", "Electron"],
+  },
+  {
+    title: "ImpactoBarber",
+    tag: "Freelance · Barbearia",
+    image: impactoImg,
+    link: "https://www.impactobarber.com.br/",
+    description: "Landing page + sistema web (PWA) da Impacto Barber Club em Mogi Guaçu/SP: agendamento online, clube de assinatura e painel de gestão do barbeiro.",
+    problem: "Barbearia nova precisava converter visitantes em agendamentos e assinantes, e o barbeiro precisava controlar agenda, financeiro e clube pelo celular, entre um corte e outro.",
+    architecture: "Next.js 16 (App Router) + React 19, Tailwind v4 e TypeScript, Prisma 7 + PostgreSQL no Supabase (sa-east-1), autenticação própria com sessão JWT em cookie httpOnly, Server Actions + Zod, deploy na Vercel em São Paulo (gru1).",
+    challenges: "Regras de agenda conferidas no servidor (antecedência mínima, janela de 30 dias, limite de horários sem pagamento, vários serviços em sequência) e latência baixa colocando funções e banco na mesma região.",
+    results: "Site em produção com landing, agendamento pelo cliente, clube de assinatura e painel admin com agenda, financeiro, cadastros e recuperação de senha.",
+    tech: ["Next.js 16", "React 19", "Tailwind CSS v4", "Prisma", "Supabase", "PWA"],
+  },
   {
     title: "AutoOrder",
     tag: "B2B · IA",
@@ -52,18 +79,6 @@ const projects: Project[] = [
     tech: ["Java", "Spring Boot", "Python", "Prophet", "PostgreSQL", "Next.js"],
   },
   {
-    title: "Vexora — PDV Template",
-    tag: "Template · Varejo",
-    image: vexoraImg,
-    link: "https://portifolio-vexora.vercel.app/login",
-    description: "Template white-label de sistema de gestão para varejo, com PDV, financeiro e controle de caixa prontos para configurar por cliente.",
-    problem: "Pequenos varejistas precisam de um PDV com controle financeiro real, sem pagar por um sistema genérico caro e engessado.",
-    architecture: "TanStack Start (React 19) + Tailwind + shadcn/ui no frontend, Supabase (PostgreSQL + Auth) como backend, deploy em Cloudflare Workers.",
-    challenges: "Modelar um financeiro completo (plano de contas, lançamentos, fechamento de caixa) simples de configurar para qualquer cliente novo.",
-    results: "PDV, histórico de vendas, financeiro e controle de operadores funcionando ponta a ponta, pronto para receber a marca de um cliente.",
-    tech: ["TanStack Start", "Supabase", "PostgreSQL", "Tailwind CSS", "Cloudflare"],
-  },
-  {
     title: "NutriAI",
     tag: "Projeto acadêmico · Saúde",
     image: nutriaiImg,
@@ -75,18 +90,6 @@ const projects: Project[] = [
     challenges: "Garantir que a IA só sugira substituições dentro das restrições clínicas do paciente, mantendo rastreabilidade da decisão.",
     results: "Fluxo completo do cadastro do paciente até a exportação do plano alimentar em PDF profissional.",
     tech: ["Next.js", "FastAPI", "PostgreSQL", "Docker", "LLM"],
-  },
-  {
-    title: "Nexora Platform",
-    tag: "Template · Gestão",
-    image: nexoraImg,
-    link: "https://portifolio-nexora.vercel.app/",
-    description: "Plataforma de gestão para clínicas — agendamentos, pacientes e financeiro em um só lugar.",
-    problem: "Clínicas pequenas gerenciam agenda, pacientes e financeiro em planilhas ou sistemas separados que não conversam entre si.",
-    architecture: "TanStack Start + Supabase (PostgreSQL + Auth com Row Level Security), com integração via WhatsApp para lembretes de consulta.",
-    challenges: "Isolar os dados de cada clínica com segurança (RLS) mantendo a experiência simples para quem não é técnico.",
-    results: "Agendamento, pacientes, financeiro completo (contas a pagar/receber, plano de contas) e autenticação multiusuário funcionando integrados.",
-    tech: ["TanStack Start", "Supabase", "PostgreSQL", "WhatsApp API"],
   },
   {
     title: "ViraLata — Clínica Veterinária",
@@ -219,6 +222,24 @@ export function Projects() {
                     </span>
                   ))}
                 </div>
+
+                {open.demoLogin && (
+                  <div className="mt-6 glass rounded-2xl p-5">
+                    <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-accent">
+                      <KeyRound className="h-3.5 w-3.5" /> Login demo
+                    </div>
+                    <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+                      <div>
+                        <dt className="text-muted-foreground">E-mail</dt>
+                        <dd className="font-mono text-foreground/90 select-all break-all">{open.demoLogin.email}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-muted-foreground">Senha</dt>
+                        <dd className="font-mono text-foreground/90 select-all">{open.demoLogin.password}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                )}
 
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a href={open.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-primary to-accent px-5 py-2.5 text-sm font-medium text-primary-foreground glow-violet">
